@@ -7,6 +7,7 @@ import com.leclowndu93150.inventorymanagement.client.gui.screen.PerScreenPositio
 import com.leclowndu93150.inventorymanagement.client.network.ClientNetworking;
 import com.leclowndu93150.inventorymanagement.server.ServerPlayerConfigManager;
 import net.minecraftforge.client.event.InputEvent;
+import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraft.server.level.ServerPlayer;
 import com.leclowndu93150.inventorymanagement.debug.DebugManager;
@@ -193,11 +194,8 @@ public class InventoryManagementClientMod {
         }
         
         @SubscribeEvent
-        public static void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
-            // Send config sync when player joins server
-            if (event.getEntity().level().isClientSide) {
-                ClientNetworking.sendConfigSync();
-            }
+        public static void onLoggingIn(ClientPlayerNetworkEvent.LoggingIn event) {
+            ClientNetworking.sendConfigSync();
         }
     }
     
